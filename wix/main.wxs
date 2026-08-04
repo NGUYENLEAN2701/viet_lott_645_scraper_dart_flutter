@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" 
+           Name="Vietlott 6-45 Data Tool" 
+           Language="1033" 
+           Version="1.0.0.0" 
+           Manufacturer="GreenCode" 
+           UpgradeCode="a83b2d19-4e78-4f12-b91c-8e4a5d3f2c10">
+    
+    <Package InstallerVersion="200" 
+             Compressed="yes" 
+             InstallScope="perMachine" 
+             Platform="x64"
+             Description="Vietlott Mega 6/45 Scraper, Checker and Parser Tool" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Vietlott 6-45 Data Tool is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="Vietlott 6-45 Data Tool" Level="1">
+      <ComponentGroupRef Id="ReleaseComponents" />
+      <ComponentRef Id="ApplicationShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="Vietlott 6-45 Data Tool" />
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="Vietlott 6-45 Data Tool" />
+      </Directory>
+
+      <Directory Id="DesktopFolder" Name="Desktop" />
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="b4912c30-6712-4a1d-91b4-21980a45f101" Win64="yes">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="Vietlott 6-45 Data Tool"
+                  Description="Vietlott Mega 6/45 Web Scraper &amp; Data Tool"
+                  Target="[INSTALLFOLDER]viet_lott_645_scraper.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="CleanUpShortCut" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\GreenCode\VietlottDataTool" Name="installed_startmenu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="c78190d1-124b-4f90-a192-3109a842e202" Win64="yes">
+        <Shortcut Id="ApplicationDesktopShortcut"
+                  Name="Vietlott 6-45 Data Tool"
+                  Description="Vietlott Mega 6/45 Web Scraper &amp; Data Tool"
+                  Target="[INSTALLFOLDER]viet_lott_645_scraper.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\GreenCode\VietlottDataTool" Name="installed_desktop" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>
